@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       class="in-text"
+       version="1.0"
+       demote-non-dropping-particle="sort-only">
+  <info>
+    <title>Springer Custom (Numeric Brackets)</title>
+    <id>http://www.zotero.org/styles/springer-custom</id>
+    <link href="http://www.zotero.org/styles/springer-basic" rel="template"/>
+    <author>
+      <name>Your Name</name>
+      <email>your@email.com</email>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="physics"/>
+    <updated>2025-08-19T00:00:00+00:00</updated>
+    <summary>Springer-like numeric citation style with square brackets. Formats journal articles, books, chapters, and online resources according to Applied Physics A convention.</summary>
+  </info>
+
+  <!-- In-text citations -->
+  <citation collapse="citation-number">
+    <layout delimiter=", ">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+    </layout>
+  </citation>
+
+  <!-- Bibliography entries -->
+  <bibliography et-al-min="999" et-al-use-first="999">
+    <layout suffix=".">
+      <group delimiter=", ">
+        <text macro="authors"/>
+        <text macro="title"/>
+        <text macro="container"/>
+      </group>
+    </layout>
+  </bibliography>
+
+  <!-- Macros -->
+  <macro name="authors">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " name-as-sort-order="all"/>
+    </names>
+  </macro>
+
+  <macro name="title">
+    <text variable="title" font-style="normal" suffix="."/>
+  </macro>
+
+  <macro name="container">
+    <choose>
+      <!-- Journal Article -->
+      <if type="article-journal">
+        <group delimiter=" ">
+          <text variable="container-title" form="short"/>
+          <text variable="volume"/>
+          <text variable="page"/>
+          <date variable="issued">
+            <date-part name="year" prefix="(" suffix=")"/>
+          </date>
+        </group>
+      </if>
+
+      <!-- Book -->
+      <else-if type="book">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="edition" suffix=" edn"/>
+          <group delimiter=", ">
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+          <text variable="page" prefix="pp. "/>
+        </group>
+      </else-if>
+
+      <!-- Chapter in Book -->
+      <else-if type="chapter">
+        <group delimiter=", ">
+          <text variable="container-title" prefix="in "/>
+          <text term="editor" text-case="capitalize-first" form="short" suffix=". " prefix="ed. "/>
+          <names variable="editor">
+            <name initialize-with=". " delimiter=", "/>
+          </names>
+          <group delimiter=", ">
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+          <text variable="page" prefix="p. "/>
+        </group>
+      </else-if>
+
+      <!-- Web / Online source -->
+      <else-if type="webpage">
+        <group delimiter=", ">
+          <text variable="container-title"/>
+          <text variable="publisher"/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text variable="URL" prefix=""/>
+          <text variable="accessed" prefix="Accessed "/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+</style>
